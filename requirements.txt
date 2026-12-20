@@ -1,0 +1,6 @@
+# Runtime dependencies. Install with: pip install -r requirements.txt (or: make setup)
+# Loading the data (load_data.py) uses only the standard library; these are for the analysis.
+scipy==1.18.1      # Mann-Whitney U, Welch t-test, Benjamini-Hochberg (Part 3)
+plotly==7.2.0      # interactive box plots, in outputs/ and in the dashboard
+streamlit==1.68.0  # the dashboard (make dashboard)
+pandas==3.1.2      # not used directly: imported early in analysis/plots.py to avoid a Plotly race

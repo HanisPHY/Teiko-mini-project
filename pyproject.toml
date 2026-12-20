@@ -1,0 +1,36 @@
+# Tool configuration only. Dependencies live in requirements.txt (runtime)
+# and requirements-dev.txt (tests and linting), so there is one place for each.
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = [
+    "E", "W",  # pycodestyle
+    "F",       # pyflakes: unused names, undefined names
+    "I",       # import order
+    "N",       # naming conventions
+    "B",       # bugbear: likely bugs
+    "UP",      # pyupgrade: modern syntax for the target version
+    "SIM",     # simplifications
+    "C90",     # mccabe: cyclomatic complexity
+]
+
+[tool.ruff.lint.per-file-ignores]
+# app.py must fix the import path before importing the analysis package; see its comment.
+"dashboard/app.py" = ["E402"]
+
+[tool.ruff.lint.mccabe]
+# Low on purpose: a function past this is doing more than one thing and should be split.
+max-complexity = 8
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# Lets tests import `analysis` and `load_data` from the repo root without installing a package.
+pythonpath = ["."]
+addopts = "-ra --strict-markers"
+
+[tool.coverage.run]
+source = ["analysis", "dashboard", "load_data", "run_analysis"]
+branch = true
